@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchOverview } from "./api/client";
+import { fetchOverview, toggleStar } from "./api/client";
 import { APP_CODE, APP_NAME } from "./constants/app";
 import { REQUEST_MESSAGES } from "./constants/messages";
 import { createFallbackOverview } from "./state/dashboard";
@@ -20,6 +20,24 @@ export default function App() {
       })
       .catch(() => setNotice(REQUEST_MESSAGES.overviewFallback));
   }, []);
+
+  const handleToggleStar = (key: string) => {
+    setOverview((prev) => ({
+      ...prev,
+      records: prev.records.map((record) =>
+        record.key === key ? { ...record, starred: !record.starred } : record
+      ),
+    }));
+
+    toggleStar(key).catch(() => {
+      setOverview((prev) => ({
+        ...prev,
+        records: prev.records.map((record) =>
+          record.key === key ? { ...record, starred: !record.starred } : record
+        ),
+      }));
+    });
+  };
 
   return (
     <main className="app-shell text-ink">
@@ -42,7 +60,7 @@ export default function App() {
         <FeatureStrip items={overview.features} />
         <section className="work-panel">
           <h2 className="mb-5 text-2xl font-black">运营任务流</h2>
-          <OperationsTable records={overview.records} />
+          <OperationsTable records={overview.records} onToggleStar={handleToggleStar} />
         </section>
       </section>
     </main>

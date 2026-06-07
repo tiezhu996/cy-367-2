@@ -72,7 +72,8 @@ export const operationRecords: OperationRecord[] = [
     "owner": "运营组",
     "status": "已上线",
     "metric": "88%",
-    "priority": "高"
+    "priority": "高",
+    "starred": false
   },
   {
     "key": "ldstudyroom-2",
@@ -80,7 +81,8 @@ export const operationRecords: OperationRecord[] = [
     "owner": "管理员",
     "status": "排期中",
     "metric": "31 单",
-    "priority": "中"
+    "priority": "中",
+    "starred": false
   },
   {
     "key": "ldstudyroom-3",
@@ -88,7 +90,8 @@ export const operationRecords: OperationRecord[] = [
     "owner": "服务台",
     "status": "巡检中",
     "metric": "10 项",
-    "priority": "低"
+    "priority": "低",
+    "starred": false
   },
   {
     "key": "ldstudyroom-4",
@@ -96,7 +99,8 @@ export const operationRecords: OperationRecord[] = [
     "owner": "财务组",
     "status": "优化中",
     "metric": "4 级",
-    "priority": "高"
+    "priority": "高",
+    "starred": false
   },
   {
     "key": "ldstudyroom-5",
@@ -104,6 +108,7 @@ export const operationRecords: OperationRecord[] = [
     "owner": "审核组",
     "status": "可导出",
     "metric": "28 条",
-    "priority": "中"
+    "priority": "中",
+    "starred": false
   }
 ];

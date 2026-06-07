@@ -20,6 +20,7 @@ export interface OperationRecord {
   status: string;
   metric: string;
   priority: string;
+  starred: boolean;
 }
 
 export interface OverviewResponse {
